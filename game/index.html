@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embermere — fishing at last light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="stage">
+    <canvas id="scene" width="1280" height="720"></canvas>
+
+    <header id="hud">
+      <div class="brand"><span class="brand-mark">◉</span> EMBERMERE</div>
+      <div class="hud-stat" title="Coins in your purse"><label>Coins</label><strong id="hud-coins">0</strong></div>
+      <div class="hud-stat" title="Fish landed today"><label>Catches</label><strong id="hud-catches">0</strong></div>
+      <div class="hud-stat" title="Value of today's catch"><label>Today</label><strong id="hud-today">0</strong></div>
+      <div class="hud-stat wide" title="Daily target">
+        <label id="hud-target-label">Day 1 target 120</label>
+        <div class="bar"><div id="hud-target-fill"></div></div>
+      </div>
+      <div class="hud-stat" title="Light left today"><label>Light</label><strong id="hud-clock">2:30</strong></div>
+      <button id="btn-sound" class="icon-btn" title="Sound on/off (M)">♪</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (P)">❚❚</button>
+    </header>
+
+    <div id="banner" class="hidden"></div>
+
+    <div id="fight-ui" class="hidden">
+      <div class="fight-row">
+        <span class="fight-label">TENSION</span>
+        <div class="bar tension"><div id="tension-fill"></div><div class="tension-danger"></div></div>
+        <span id="fight-hint">hold to reel — ease off in the red!</span>
+      </div>
+      <div class="fight-row">
+        <span class="fight-label">DISTANCE</span>
+        <div class="bar distance"><div id="distance-fill"></div></div>
+        <span id="fight-fish">—</span>
+      </div>
+    </div>
+
+    <div id="power-ui" class="hidden">
+      <span class="fight-label">CAST POWER</span>
+      <div class="bar power"><div id="power-fill"></div></div>
+    </div>
+
+    <div id="catch-card" class="hidden">
+      <div class="catch-kicker" id="catch-kicker">LANDED!</div>
+      <div class="catch-name" id="catch-name">Ember Trout</div>
+      <div class="catch-meta" id="catch-meta">1.24 kg · 38 cm</div>
+      <div class="catch-value" id="catch-value">+42 coins</div>
+      <div class="catch-note" id="catch-note"></div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <footer id="controls">
+      <span><b>Mouse</b> aim</span>
+      <span><b>Hold + release</b> cast</span>
+      <span><b>Click / Space</b> strike on <b class="bang">!</b></span>
+      <span><b>Hold</b> reel · <b>release</b> ease tension</span>
+      <span><b>1–3</b> bait</span>
+      <span><b>W/S</b> lure depth</span>
+      <span><b>M</b> sound</span>
+    </footer>
+
+    <div id="title-screen">
+      <div class="title-card">
+        <div class="title-kicker">A QUIET LAKE · A FULL CREEL · LAST LIGHT</div>
+        <h1>Embermere</h1>
+        <p class="title-sub">Cast into the amber water, read the bobber, and play each fish
+        home without snapping the line. Sell the day's catch, upgrade your tackle,
+        and chase the gilded koi before the light runs out.</p>
+        <ul class="title-how">
+          <li><b>Aim</b> with the mouse, <b>hold &amp; release</b> to cast.</li>
+          <li>When the <b class="bang">!</b> flashes, <b>strike</b> fast to set the hook.</li>
+          <li><b>Hold</b> to reel, <b>release</b> when tension runs red — surging fish snap tight lines.</li>
+          <li>Deeper water and better bait draw rarer, richer fish.</li>
+        </ul>
+        <button id="btn-start">Start fishing</button>
+        <div class="title-foot">Keyboard + mouse · plays offline · sound synthesized live</div>
+      </div>
+    </div>
+
+    <div id="dayend" class="hidden">
+      <div class="title-card small">
+        <div class="title-kicker" id="dayend-kicker">THE LIGHT IS GONE</div>
+        <h2 id="dayend-title">Day 1 complete</h2>
+        <p class="title-sub" id="dayend-body"></p>
+        <button id="btn-next-day">Fish the next day</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <section class="panel-block" id="log-block">
+      <div class="panel-head">
+        <h2>Today's catch log</h2>
+        <div class="panel-total"><label>day value</label><strong id="log-total">0 coins</strong></div>
+      </div>
+      <ol id="catch-log"></ol>
+      <div id="log-empty">Nothing in the creel yet.<br>The lake is watching back.</div>
+      <div id="records"></div>
+    </section>
+
+    <section class="panel-block" id="shop-block">
+      <div class="panel-head">
+        <h2>Tackle shop</h2>
+        <div class="panel-total"><label>purse</label><strong id="shop-coins">0 coins</strong></div>
+      </div>
+      <div id="bait-row" role="group" aria-label="Bait"></div>
+      <div id="shop-items"></div>
+      <div class="shop-foot">Catches sell on the spot — coins land in your purse the moment a fish does.</div>
+    </section>
+  </aside>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
